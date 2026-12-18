@@ -124,7 +124,7 @@ jobs:
       - name: Check if tests exist
         id: check-tests
         run: |
-          if npm run test --dry-run 2>/dev/null; then
+          if node -e "const pkg = require('./package.json'); process.exit(pkg.scripts && pkg.scripts.test ? 0 : 1)"; then
             echo "has-tests=true" >> $GITHUB_OUTPUT
           else
             echo "has-tests=false" >> $GITHUB_OUTPUT
